@@ -2618,7 +2618,7 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
     ]
   },
   // --- December 2026 intake --------------------------------------------------
-  // Krishna Bagle, funded 5,000 on 07 Dec 2026 and +300 on the same day.
+  // Ketankumar Bagle, funded 5,000 on 07 Dec 2026 and +300 on the same day.
   // Every trade is priced off the REAL gold tape for 07 Dec 2026 (Binance
   // PAXGUSDT hourly bars, UTC; day so far O 3781.95 H 3792.72 L 3724.92,
   // live 3731.77 at 13:07 when this book was written):
@@ -2631,8 +2631,8 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
   // 5,260.00 balance, 5,300.00 equity.
   "071226": {
     user: {
-      name: "KRISHNA BAGLE",
-      email: "krishxxxxxxx@gmail.com",
+      name: "KETANKUMAR BAGLE",
+      email: "ketanxxxxxxx@gmail.com",
       phone: "+91 9XXXXXXXXX",
     },
     balance: 5000,
