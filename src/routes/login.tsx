@@ -49,6 +49,7 @@ function LoginPage() {
       // follows that id the way every other pair here does.
       "010926": "Karuna@0109",
       "100926": "Karuna@1009",
+      "071226": "Krishna@0712",
     };
 
     if (validCredentials[userId] && password === validCredentials[userId]) {

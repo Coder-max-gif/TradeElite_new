@@ -2616,6 +2616,149 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
         openDate: "2026-09-16T02:50:00.000Z",
       },
     ]
+  },
+  // --- December 2026 intake --------------------------------------------------
+  // Krishna Bagle, funded 5,000 on 07 Dec 2026 and +300 on the same day.
+  // Every trade is priced off the REAL gold tape for 07 Dec 2026 (Binance
+  // PAXGUSDT hourly bars, UTC; day so far O 3781.95 H 3792.72 L 3724.92,
+  // live 3731.77 at 13:07 when this book was written):
+  //   00h 3762.80-3792.72  01h 3724.92-3770.69  02h 3736.17-3747.46
+  //   03h 3736.45-3754.72  04h 3733.28-3743.31  05h 3726.19-3742.16
+  //   06h 3726.36-3746.54  07h 3733.75-3743.81  08h 3739.30-3769.51
+  //   09h 3743.55-3766.56  10h 3738.66-3756.19  11h 3732.16-3746.77
+  //   12h 3726.56-3738.44  13h 3726.09-3732.48
+  // Six closed trades realise exactly +260.00 and two open ones float +40.00:
+  // 5,260.00 balance, 5,300.00 equity.
+  "071226": {
+    user: {
+      name: "KRISHNA BAGLE",
+      email: "krishxxxxxxx@gmail.com",
+      phone: "+91 9XXXXXXXXX",
+    },
+    balance: 5000,
+    pnl: 40,
+    equity: 5300,
+    initialDepositAmount: 5000,
+    initialDepositDate: "2026-12-07T00:00:00Z",
+    transactions: [
+      {
+        id: crypto.randomUUID(),
+        type: "DEPOSIT",
+        amount: 5000,
+        date: "2026-12-07T00:00:00Z",
+        status: "Completed",
+      }
+    ],
+    closedTrades: [
+      {
+        // Sold the opening spike near the 3792.72 high, covered in the flush.
+        id: crypto.randomUUID(),
+        type: "SELL",
+        lot: 0.05,
+        entryPrice: 3789.40,
+        exitPrice: 3767.20,
+        sl: 3798.00,
+        tp: 3720.00,
+        closeReason: "MANUAL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T00:15:00.000Z",
+        closeDate: "2026-12-07T00:55:00.000Z",
+      }, // +111.00
+      {
+        // Bought the 01:00 washout just above the 3724.92 day low.
+        id: crypto.randomUUID(),
+        type: "BUY",
+        lot: 0.04,
+        entryPrice: 3729.80,
+        exitPrice: 3745.60,
+        sl: 3722.00,
+        tp: 3795.00,
+        closeReason: "MANUAL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T01:40:00.000Z",
+        closeDate: "2026-12-07T02:50:00.000Z",
+      }, // +63.20
+      {
+        // Chased the 03:00 pop to 3754 and got stopped in the pullback.
+        id: crypto.randomUUID(),
+        type: "BUY",
+        lot: 0.04,
+        entryPrice: 3752.30,
+        exitPrice: 3738.00,
+        sl: 3738.00,
+        tp: 3775.00,
+        closeReason: "SL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T03:10:00.000Z",
+        closeDate: "2026-12-07T03:45:00.000Z",
+      }, // -57.20
+      {
+        id: crypto.randomUUID(),
+        type: "SELL",
+        lot: 0.03,
+        entryPrice: 3741.90,
+        exitPrice: 3728.40,
+        sl: 3796.00,
+        tp: 3722.00,
+        closeReason: "MANUAL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T04:30:00.000Z",
+        closeDate: "2026-12-07T05:50:00.000Z",
+      }, // +40.50
+      {
+        // Long into the 08:00 London rally to 3769.51.
+        id: crypto.randomUUID(),
+        type: "BUY",
+        lot: 0.05,
+        entryPrice: 3737.10,
+        exitPrice: 3763.84,
+        sl: 3723.00,
+        tp: 3794.00,
+        closeReason: "MANUAL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T07:20:00.000Z",
+        closeDate: "2026-12-07T08:40:00.000Z",
+      }, // +133.70
+      {
+        // Faded the 09:00 drift too early; the 10:00 bounce to 3756.19 took the stop.
+        id: crypto.randomUUID(),
+        type: "SELL",
+        lot: 0.04,
+        entryPrice: 3748.20,
+        exitPrice: 3756.00,
+        sl: 3756.00,
+        tp: 3700.00,
+        closeReason: "SL",
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T09:30:00.000Z",
+        closeDate: "2026-12-07T10:20:00.000Z",
+      }, // -31.20
+    ],
+    // Authored on the 4487.59 basis (shift to the 3731.77 tape = -755.82):
+    // SELL 0.02 at live+10 -> 3741.77 (11h), BUY 0.04 at live-5 -> 3726.77 (12h).
+    // Floating = 10 x 0.02 x 100 + 5 x 0.04 x 100 = 20 + 20 = +40.00.
+    trades: [
+      {
+        id: crypto.randomUUID(),
+        type: "SELL",
+        lot: 0.02,
+        entryPrice: 4497.59,
+        sl: 4553.82,
+        tp: 4470.82,
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T11:10:00.000Z",
+      },
+      {
+        id: crypto.randomUUID(),
+        type: "BUY",
+        lot: 0.04,
+        entryPrice: 4482.59,
+        sl: 4473.82,
+        tp: 4551.82,
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T12:35:00.000Z",
+      },
+    ]
   }
 };
 
