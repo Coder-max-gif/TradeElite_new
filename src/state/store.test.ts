@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { USERS_DATA } from "./store";
+import { XAUUSD_BASE_PRICE } from "@/services/priceService";
+import { calculateClosedProfit, calculateTotalPnL } from "@/utils/pnlCalculator";
 
 describe("account seed data", () => {
   test("uses a three-buy, one-sell profile for the main trading account", () => {
@@ -16,5 +18,16 @@ describe("account seed data", () => {
     expect(buyTrades).toHaveLength(3);
     expect(sellTrades).toHaveLength(1);
     expect(buyTrades.reduce((sum, trade) => sum + trade.lot, 0)).toBeCloseTo(6.5);
+  });
+
+  test("adds $300 to Ketan Kumar's floating P/L", () => {
+    const account = USERS_DATA["071226"];
+    const floatingPnL = calculateTotalPnL(account.trades, XAUUSD_BASE_PRICE);
+    const closedProfit = calculateClosedProfit(account.closedTrades ?? []);
+
+    expect(floatingPnL).toBeCloseTo(590, 2);
+    expect(closedProfit).toBeCloseTo(260, 2);
+    expect(account.equity).toBeCloseTo(5000 + closedProfit + floatingPnL, 2);
+    expect(account.trades).toHaveLength(4);
   });
 });

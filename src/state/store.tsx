@@ -2627,8 +2627,8 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
   //   06h 3726.36-3746.54  07h 3733.75-3743.81  08h 3739.30-3769.51
   //   09h 3743.55-3766.56  10h 3738.66-3756.19  11h 3732.16-3746.77
   //   12h 3726.56-3738.44  13h 3726.09-3732.48
-  // Six closed trades realise exactly +260.00 and three open ones float +290.00:
-  // 5,260.00 balance, 5,550.00 equity.
+  // Six closed trades realise exactly +260.00 and four open ones float +590.00:
+  // 5,260.00 balance, 5,850.00 equity.
   "071226": {
     user: {
       name: "KETANKUMAR BAGLE",
@@ -2636,8 +2636,8 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
       phone: "+91 9XXXXXXXXX",
     },
     balance: 5000,
-    pnl: 290,
-    equity: 5550,
+    pnl: 590,
+    equity: 5850,
     initialDepositAmount: 5000,
     initialDepositDate: "2026-12-07T00:00:00Z",
     transactions: [
@@ -2736,9 +2736,9 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
     ],
     // Authored on the 4487.59 basis (shift to the 3731.77 tape = -755.82):
     // SELL 0.02 at live+10 -> 3741.77 (11h), BUY 0.04 at live-5 -> 3726.77 (12h),
-    // BUY 0.10 at live-25 (held from the 01:00 washout).
+    // BUY 0.10 at live-25 (held from the 01:00 washout), plus a BUY 0.10 at live-30.
     // Floating = 10 x 0.02 x 100 + 5 x 0.04 x 100 + 25 x 0.10 x 100
-    //          = 20 + 20 + 250 = +290.00.
+    //          + 30 x 0.10 x 100 = +590.00.
     trades: [
       {
         id: crypto.randomUUID(),
@@ -2769,6 +2769,16 @@ export const USERS_DATA: Record<string, { user: UserData; balance: number; pnl: 
         tp: 4537.59,
         symbol: "XAUUSD",
         openDate: "2026-12-07T01:45:00.000Z",
+      },
+      {
+        id: crypto.randomUUID(),
+        type: "BUY",
+        lot: 0.10,
+        entryPrice: 4457.59,
+        sl: 4427.59,
+        tp: 4497.59,
+        symbol: "XAUUSD",
+        openDate: "2026-12-07T13:00:00.000Z",
       },
     ]
   }
@@ -2809,7 +2819,8 @@ const STORAGE_PREFIX = "tradeelite:account:";
 // v1 books hold entry prices from the old basis and would show inflated P/L and
 // price lines stranded far below the candles.
 // v4: account 071226 gained a third open position (equity 5,550).
-const PERSIST_VERSION = 4;
+// v5: account 071226 gained a fourth open position (equity 5,850).
+const PERSIST_VERSION = 5;
 
 function storageKey(userId: string) {
   return `${STORAGE_PREFIX}${userId}`;
